@@ -1,0 +1,107 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.checkbox {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.menu,
+.close {
+    display: none;
+    cursor: pointer;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    background-color: black;
+    color: aliceblue;
+    position: relative;
+
+}
+
+.brand {
+    margin-left: 80px;
+}
+
+.nav_links {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    margin: 0px 40px;
+}
+
+.nav_links a {
+    margin: 0px 40px;
+    text-decoration: none;
+    color: aliceblue;
+}
+
+
+.talk {
+    height: 40px;
+    width: 120px;
+    border-radius: 10px;
+    margin: 0px 40px;
+}
+
+@media (max-width: 905px) {
+
+    .brand {
+        margin-left: 30px;
+    }
+
+    .menu {
+        display: block;
+        margin: 0 40px;
+    }
+
+    .nav_links {
+        display: none;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 60vw;
+        height: 100vh;
+        padding: 24px;
+        box-sizing: border-box;
+        background-color: black;
+
+        gap: 40px;
+        margin: 0;
+
+        z-index: 100;
+    }
+
+
+    .checkbox:checked~.nav_links {
+        display: flex;
+    }
+
+    .close {
+        display: block;
+        align-self: flex-end;
+    }
+
+    .nav_links a{
+        margin: 0px 5vw;
+    }
+    .talk {
+
+        width: 40vw;
+        align-self: center;
+    }
+}
+
