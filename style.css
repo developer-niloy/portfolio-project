@@ -29,6 +29,8 @@ header {
 
 .brand {
     margin-left: 80px;
+    text-decoration: none;
+    color: aliceblue;
 }
 
 .nav_links {
@@ -44,6 +46,7 @@ header {
     margin: 0px 40px;
     text-decoration: none;
     color: aliceblue;
+
 }
 
 
@@ -52,6 +55,28 @@ header {
     width: 120px;
     border-radius: 10px;
     margin: 0px 40px;
+}
+
+.active {
+    padding-bottom: 10px;
+    border-bottom: 2px solid white;
+}
+
+.nav_links:hover {
+    .active {
+
+        padding: 0;
+        border: none;
+    }
+}
+
+
+.nav_links a:hover {
+
+
+    padding-bottom: 10px;
+    border-bottom: 2px solid white;
+
 }
 
 @media (max-width: 905px) {
@@ -83,11 +108,24 @@ header {
         margin: 0;
 
         z-index: 100;
+
+
     }
 
 
     .checkbox:checked~.nav_links {
         display: flex;
+
+        .active {
+            padding-bottom: 10px;
+            border-bottom: 2px solid white;
+        }
+
+        a:hover {
+            padding: 0px;
+            border: none;
+        }
+
     }
 
     .close {
@@ -95,13 +133,13 @@ header {
         align-self: flex-end;
     }
 
-    .nav_links a{
+    .nav_links a {
         margin: 0px 5vw;
     }
+
     .talk {
 
         width: 40vw;
         align-self: center;
     }
 }
-
