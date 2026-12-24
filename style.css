@@ -20,7 +20,7 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 60px;
+    height: 80px;
     background-color: black;
     color: aliceblue;
     position: relative;
@@ -31,6 +31,11 @@ header {
     margin-left: 80px;
     text-decoration: none;
     color: aliceblue;
+    span{
+        font-size: 40px;
+        color: rgb(82, 205, 82);
+        
+    }
 }
 
 .nav_links {
@@ -46,51 +51,84 @@ header {
     margin: 0px 40px;
     text-decoration: none;
     color: aliceblue;
+    border-bottom: 2px solid transparent;
+    padding: 8px 0px;
+    transform: translateY(0);
+    transition: transform 0.5s ease, border-color 0.5s ease;
+    height: 30px;
+    width: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
 }
+
 
 
 .talk {
     height: 40px;
-    width: 120px;
+    width: 140px;
     border-radius: 10px;
     margin: 0px 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: white;
+    color: #111111;
+    border: 1px solid #B7E4C7;
+    transition: color 0.4s linear;
 }
 
-.active {
-    padding-bottom: 10px;
-    border-bottom: 2px solid white;
+
+.talk::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #79ce97;
+    transform: translateX(-100%);
+    transition: transform 0.4s linear;
+    z-index: -1;
 }
 
-.nav_links:hover {
-    .active {
 
-        padding: 0;
-        border: none;
-    }
+.talk:hover::before {
+    transform: translateX(0);
 }
 
 
+.nav_links a.active,
 .nav_links a:hover {
+    transform: translateY(-6px);
+    border-color: white;
+    
+}
 
 
-    padding-bottom: 10px;
-    border-bottom: 2px solid white;
-
+.nav_links:has(a:hover) a.active:not(:hover) {
+    transform: translateY(0);
+    border-bottom-color: transparent;
 }
 
 @media (max-width: 905px) {
 
     .brand {
-        margin-left: 30px;
+
+        margin-left: 10vw;
     }
 
     .menu {
+
         display: block;
-        margin: 0 40px;
+        margin: 0 10vw;
     }
 
     .nav_links {
+
         display: none;
         flex-direction: column;
         justify-content: flex-start;
@@ -100,13 +138,11 @@ header {
         right: 0;
         width: 60vw;
         height: 100vh;
-        padding: 24px;
+        padding: 5vw;
         box-sizing: border-box;
         background-color: black;
-
-        gap: 40px;
+        gap: 3vw;
         margin: 0;
-
         z-index: 100;
 
 
@@ -115,17 +151,6 @@ header {
 
     .checkbox:checked~.nav_links {
         display: flex;
-
-        .active {
-            padding-bottom: 10px;
-            border-bottom: 2px solid white;
-        }
-
-        a:hover {
-            padding: 0px;
-            border: none;
-        }
-
     }
 
     .close {
@@ -139,8 +164,9 @@ header {
 
     .talk {
 
-        width: 40vw;
+        width: 35vw;
         align-self: center;
         cursor: pointer;
+
     }
 }
